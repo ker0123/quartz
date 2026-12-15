@@ -242,3 +242,15 @@ pub fn new(max_cache: Option<usize>) -> Self {
     ...
 }
 ```
+
+### cargo 命令
+
+可以用 cargo 命令选定可执行文件进行执行, 并在同一条命令中传递给 bin 文件参数.
+
+关键写法在于使用 `--` 来划分传递给 cargo 和传递给 bin 的参数, 例如:
+
+```shell
+cargo run --bin server -- --config config/options.toml
+```
+
+`run --bin server` 传递给了 cargo; `--config config/options.toml` 传递给了 server.
