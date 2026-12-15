@@ -45,7 +45,7 @@ sequenceDiagram
         Plugin->>Config: 通过 ctx.data_dir() 读写专属数据目录
         Config-->>Plugin: 返回状态/缓存数据
     end
-    Plugin-->>SDK: 返回 Result<String, String>
+    Plugin-->>SDK: 返回 Result#lt;String, String#gt;
     SDK->>SDK: 包装为 Response::Result/Error 并序列化
     SDK->>Host: 通过 stdout 写回响应帧
     Host->>Host: 反序列化得到强类型 Response 结果
